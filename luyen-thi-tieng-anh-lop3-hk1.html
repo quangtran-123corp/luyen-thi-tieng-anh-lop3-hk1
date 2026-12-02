@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ôn thi tiếng Anh lớp 3 - Học kỳ 1</title>
+<style>
+:root{--bg:#FFF9F0;--card:#fff;--ink:#2B2B3A;--muted:#6B6B7B;--pri:#3B82C4;--pri2:#E7F0FA;--ok:#3E9E6A;--okbg:#E2F5E8;--warn:#E3A33B;--warnbg:#FFF2DA;--line:#E6DFD3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#app{max-width:920px;margin:0 auto;padding:16px 18px 40px}
+h1{font-size:30px;margin:8px 0 4px}
+h2{font-size:26px;margin:6px 0 14px}
+p{font-size:20px;line-height:1.5}
+.muted{color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:12px 20px;font-size:22px;font-weight:600;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.soft{background:var(--pri2);border-color:#C9DDF2}
+.btn.small{min-height:56px;font-size:19px;padding:8px 16px}
+.btn[disabled]{opacity:.45;cursor:default}
+.menu{display:grid;gap:14px;margin-top:18px}
+.menu .btn{min-height:84px;font-size:24px;justify-content:flex-start;padding-left:24px}
+.menu .btn .ico{font-size:34px;width:46px}
+.menu .btn .sub{display:block;font-size:16px;font-weight:400;color:var(--muted)}
+.menu .btn.pri .sub{color:#E5EEF8}
+.banner{background:var(--warnbg);border:2px solid #F3D49A;border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.5;margin-top:12px}
+.banner b{font-size:19px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.setcard{min-height:120px;flex-direction:column;gap:4px}
+.setcard .lv{font-size:16px;font-weight:500;color:var(--muted)}
+.stars{color:#F2B630;font-size:22px;letter-spacing:2px}
+.stars .off{color:#DDD6C8}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.seg button{min-height:58px;padding:0 22px;font-size:20px;font-weight:600;border:0;background:#fff;color:var(--ink);font-family:inherit}
+.seg button.on{background:var(--pri);color:#fff}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.topbar .title{flex:1;font-size:19px;font-weight:600;color:var(--muted)}
+.prog{height:12px;background:#EEE7DA;border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--pri);border-radius:8px;transition:width .3s}
+.part{display:inline-block;background:var(--pri2);color:#245A8C;font-weight:700;font-size:18px;padding:6px 14px;border-radius:12px}
+.qtext{font-size:26px;line-height:1.45;font-weight:600;margin:14px 0;white-space:normal}
+.qtext u{text-decoration-thickness:3px;text-underline-offset:4px}
+.bigpic{font-size:96px;text-align:center;line-height:1.2;margin:6px 0}
+.passage{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 20px;font-size:22px;line-height:1.65;max-height:46vh;overflow:auto;-webkit-user-select:text;user-select:text}
+.opts{display:grid;gap:12px;margin-top:12px}
+.opts.pics{grid-template-columns:repeat(3,1fr)}
+.opt{min-height:66px;font-size:24px;font-weight:600;justify-content:flex-start;padding-left:20px;text-align:left}
+.opts.pics .opt{font-size:64px;min-height:120px;justify-content:center;padding:6px}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.try{border-color:var(--warn);background:var(--warnbg);opacity:.6}
+.listen{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}
+.listen .btn{flex:1;min-width:160px}
+.hold{position:relative;overflow:hidden}
+.hold::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--pri)}
+.hold.holding::after{width:100%;transition:width 2s linear}
+.fb{border-radius:16px;padding:14px 18px;font-size:21px;line-height:1.5;margin-top:14px}
+.fb.ok{background:var(--okbg);border:2px solid #A9DDBB}
+.fb.try{background:var(--warnbg);border:2px solid #F3D49A}
+.fb.info{background:var(--pri2);border:2px solid #C9DDF2}
+.next{margin-top:16px;width:100%}
+.score{font-size:64px;font-weight:800;text-align:center;margin:8px 0 0}
+.score small{font-size:30px;color:var(--muted)}
+.bigstars{font-size:56px;text-align:center;color:#F2B630;letter-spacing:6px}
+.bigstars .off{color:#DDD6C8}
+.words{display:grid;gap:10px;margin:10px 0}
+.word{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:22px}
+.word b{flex:1}
+.word .vi{font-size:18px;color:var(--muted);font-weight:400}
+.rv{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:19px;line-height:1.5}
+.rv .q{font-weight:600}
+.tag{display:inline-block;font-size:15px;padding:2px 10px;border-radius:10px;background:#EEE7DA;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:18px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+th{background:#F5EFE4}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.box h3{margin:0 0 10px;font-size:22px}
+.box ol{font-size:18px;line-height:1.6;padding-left:24px;margin:6px 0}
+input[type=text]{font-size:22px;min-height:56px;padding:0 14px;border:2px solid var(--line);border-radius:12px;font-family:inherit;flex:1;min-width:200px;-webkit-user-select:text;user-select:text}
+.modal{position:fixed;inset:0;background:rgba(40,40,60,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal .in{background:#fff;border-radius:20px;padding:24px;max-width:620px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.modal .say{font-size:30px;font-weight:700;line-height:1.5;background:var(--pri2);border-radius:14px;padding:16px;margin:12px 0}
+.timer{font-size:18px;font-weight:700;color:var(--muted);min-width:64px;text-align:right}
+@media (max-width:560px){.opts.pics .opt{font-size:48px;min-height:96px}.qtext{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// Ngân hàng câu hỏi: 10 bộ x 20 câu. Đáp án đúng luôn là o[0]; app tự xáo khi hiển thị.
+// p: L = Nghe, V = Từ vựng và ngữ pháp, R = Đọc hiểu. u: U1, U2, G (Ngữ pháp).
+// t: pic (nghe chọn tranh), sent (nghe câu), vpic, def, fill, class, past, conj, punct, read.
+// say: lời đọc phần Nghe (không bao giờ hiện cho bé). _từ_ = gạch chân.
+const QUESTION_BANK = {
+  questions: [
+  // ================= BỘ 1 (cơ bản) =================
+  {s:1,p:'L',u:'U1',t:'pic',say:'telescope',o:['🔭','🚀','🛖'],ex:'telescope là kính thiên văn, dùng để nhìn những thứ ở rất xa.'},
+  {s:1,p:'L',u:'U2',t:'pic',say:'wings',o:['🦋','🐂','🐾'],ex:'wings là đôi cánh. Con bướm dùng cánh để bay.'},
+  {s:1,p:'L',u:'U2',t:'pic',say:'friendly',o:['🤗','😠','👻'],ex:'friendly là thân thiện, hiền và an toàn khi ở gần.'},
+  {s:1,p:'L',u:'U1',t:'sent',say:'The rocket is in space.',q:'Where is the rocket?',o:['in space','in the shed','in the garden'],ex:'Bài nghe nói "in space", nghĩa là ở ngoài vũ trụ.'},
+  {s:1,p:'L',u:'U2',t:'sent',say:'The cat has sharp claws.',q:'What does the cat have?',o:['sharp claws','big horns','long wings'],ex:'Bài nghe nói "sharp claws", nghĩa là móng vuốt sắc.'},
+  {s:1,p:'L',u:'U1',t:'sent',say:'Dad keeps his bike in the shed.',q:"Where is Dad's bike?",o:['in the shed','in the rocket','in space'],ex:'Bài nghe nói xe đạp của bố ở "in the shed", tức là trong nhà kho nhỏ.'},
+  {s:1,p:'V',u:'U1',t:'vpic',pic:'🧑‍🚀',q:'Which word matches the picture?',o:['astronaut','professor','machine'],ex:'Người mặc đồ bay vào vũ trụ là astronaut, nghĩa là phi hành gia.'},
+  {s:1,p:'V',u:'U1',t:'def',q:'Which word means a small building outside your house to keep things in?',o:['shed','space','button'],ex:'shed là nhà kho nhỏ ở ngoài nhà, dùng để cất đồ.'},
+  {s:1,p:'V',u:'U2',t:'fill',pic:'🦒',q:'Look! The giraffe has a long ___.',o:['neck','tail','horns'],ex:'Hươu cao cổ có cái cổ dài, cổ là neck.'},
+  {s:1,p:'V',u:'G',t:'class',q:'What word class is the underlined word?\nThe dragon has a long _tail_.',o:['noun','verb','adjective'],ex:'tail (cái đuôi) là một đồ vật, bộ phận cơ thể, nên là danh từ (noun).'},
+  {s:1,p:'V',u:'G',t:'past',q:'What is the past tense of buy?',o:['bought','buyed','buys'],ex:'buy là động từ bất quy tắc. Quá khứ của buy là bought, không thêm -ed.'},
+  {s:1,p:'V',u:'G',t:'past',q:'Choose the right word.\nThe dragon ___ very big.',o:['was','were'],ex:'The dragon là một con (giống he/she/it), nên dùng was.'},
+  {s:1,p:'V',u:'G',t:'conj',q:'Choose the right word.\nI like rockets ___ I like telescopes.',o:['and','but'],ex:'Hai ý giống nhau (thích + thích) nên dùng and.'},
+  {s:1,p:'V',u:'G',t:'punct',q:'Which sentence is correct?',o:['My name is Billy.','my name is billy.','My name is billy'],ex:'Đầu câu và tên riêng phải viết hoa, cuối câu có dấu chấm.'},
+  // ================= BỘ 2 (cơ bản) =================
+  {s:2,p:'L',u:'U1',t:'pic',say:'rocket',o:['🚀','🔭','🔘'],ex:'rocket là tên lửa, dùng để bay vào vũ trụ.'},
+  {s:2,p:'L',u:'U2',t:'pic',say:'horns',o:['🐂','🦒','🐻'],ex:'horns là sừng. Con bò tót có hai cái sừng trên đầu.'},
+  {s:2,p:'L',u:'U2',t:'pic',say:'wise',o:['🦉','🌸','😲'],ex:'wise là thông thái, biết làm điều đúng. Cú mèo thường tượng trưng cho sự thông thái.'},
+  {s:2,p:'L',u:'U1',t:'sent',say:'Press the button to start the machine.',q:'What do you press?',o:['the button','the handle','the shed'],ex:'Bài nghe nói "press the button", nghĩa là bấm cái nút.'},
+  {s:2,p:'L',u:'U2',t:'sent',say:'The bear has thick brown fur.',q:"What colour is the bear's fur?",o:['brown','yellow','blue'],ex:'Bài nghe nói "brown fur", nghĩa là bộ lông màu nâu.'},
+  {s:2,p:'L',u:'U1',t:'sent',say:'The astronaut went to space.',q:'Where did the astronaut go?',o:['to space','to school','to the park'],ex:'Bài nghe nói phi hành gia đã đi "to space", tức là vào vũ trụ.'},
+  {s:2,p:'V',u:'U1',t:'vpic',pic:'🔘',q:'Which word matches the picture?',o:['button','rocket','handle'],ex:'Cái nút tròn trên máy là button.'},
+  {s:2,p:'V',u:'U2',t:'def',q:'Which word has the same meaning as huge?',o:['giant','friendly','wise'],ex:'huge và giant đều có nghĩa là rất rất to, khổng lồ.'},
+  {s:2,p:'V',u:'U2',t:'fill',q:'Birds and bats use their ___ to fly.',o:['wings','horns','claws'],ex:'Chim và dơi dùng cánh (wings) để bay.'},
+  {s:2,p:'V',u:'G',t:'class',q:'Which word is a verb?',o:['push','rocket','large'],ex:'push (đẩy) là việc mình làm được, nên là động từ (verb).'},
+  {s:2,p:'V',u:'G',t:'past',q:'Choose the past tense of jump.\nThe cat ___ over the fence yesterday.',o:['jumped','jumps','jump'],ex:'Có yesterday nên dùng quá khứ. jump là động từ có quy tắc, thêm -ed thành jumped.'},
+  {s:2,p:'V',u:'G',t:'past',q:'Choose the right word.\nThe children ___ in the garden.',o:['were','was'],ex:'The children là nhiều bạn (giống they), nên dùng were.'},
+  {s:2,p:'V',u:'G',t:'conj',q:"Choose the right word.\nI don't like ghost stories ___ I don't like scary dragons.",o:['and','but'],ex:'Hai ý giống nhau (không thích + không thích) nên dùng and.'},
+  {s:2,p:'V',u:'G',t:'punct',q:'What goes at the end?\nWhat is your name ___',o:['?','!','.'],ex:'Đây là câu hỏi, nên cuối câu dùng dấu chấm hỏi (?).'},
+  // ================= BỘ 3 (cơ bản) =================
+  {s:3,p:'L',u:'U1',t:'pic',say:'astronaut',o:['🧑‍🚀','🧑‍🏫','🦉'],ex:'astronaut là phi hành gia, người bay vào vũ trụ.'},
+  {s:3,p:'L',u:'U2',t:'pic',say:'tail',o:['🐒','🦋','🐂'],ex:'tail là cái đuôi. Con khỉ có cái đuôi dài.'},
+  {s:3,p:'L',u:'U2',t:'pic',say:'beautiful',o:['🌸','👻','😠'],ex:'beautiful là đẹp. Bông hoa trông rất đẹp.'},
+  {s:3,p:'L',u:'U1',t:'sent',say:'Pull the handle and the machine will start.',q:'What do you pull?',o:['the handle','the button','the rocket'],ex:'Bài nghe nói "pull the handle", nghĩa là kéo cần gạt.'},
+  {s:3,p:'L',u:'U2',t:'sent',say:'The dragon can breathe fire.',q:'What can the dragon do?',o:['breathe fire','swim','sing'],ex:'Bài nghe nói rồng có thể "breathe fire", nghĩa là phun lửa.'},
+  {s:3,p:'L',u:'U2',t:'sent',say:'The giraffe has a long neck.',q:'What is long?',o:["the giraffe's neck","the giraffe's tail","the giraffe's horns"],ex:'Bài nghe nói "a long neck", nghĩa là cái cổ dài.'},
+  {s:3,p:'V',u:'U1',t:'vpic',pic:'🛖',q:'Which word matches the picture?',o:['shed','space','machine'],ex:'Ngôi nhà nhỏ để cất đồ là shed.'},
+  {s:3,p:'V',u:'U2',t:'def',q:'What does scary mean?',o:['makes people feel scared','looks very nice','very, very big'],ex:'scary là đáng sợ, làm người ta thấy sợ.'},
+  {s:3,p:'V',u:'U2',t:'fill',q:'Your ___ are above your eyes.',o:['eyebrows','claws','horns'],ex:'Hàng lông ở trên mắt là lông mày, tiếng Anh là eyebrows.'},
+  {s:3,p:'V',u:'G',t:'class',q:'What word class is the underlined word?\nIt is a _huge_ rocket.',o:['adjective','noun','verb'],ex:'huge miêu tả cái tên lửa (rất to), nên là tính từ (adjective).'},
+  {s:3,p:'V',u:'G',t:'past',q:'What is the past tense of break?',o:['broke','breaked','breaks'],ex:'break là động từ bất quy tắc. Quá khứ của break là broke.'},
+  {s:3,p:'V',u:'G',t:'past',q:'Choose the right word.\nI ___ happy yesterday.',o:['was','were'],ex:'Với I, quá khứ của to be là was.'},
+  {s:3,p:'V',u:'G',t:'conj',q:"Choose the right word.\nI like the friendly dragon ___ I don't like the scary ghost.",o:['but','and'],ex:'Hai ý khác nhau (thích + không thích) nên dùng but.'},
+  {s:3,p:'V',u:'G',t:'punct',q:'Which sentence is correct?',o:['Happy birthday!','happy birthday!','Happy birthday?'],ex:'Đầu câu viết hoa. Lời chúc vui dùng dấu chấm than (!).'},
+  // ================= BỘ 4 (trung bình) =================
+  {s:4,p:'L',u:'U2',t:'pic',say:'It is huge.',o:['🦕','🌸','🦉'],ex:'huge là rất rất to, khổng lồ, giống con khủng long.'},
+  {s:4,p:'L',u:'U1',t:'pic',say:'I can see a machine.',o:['⚙️','🔭','🛖'],ex:'machine là máy móc, có bộ phận chuyển động giúp con người làm việc.'},
+  {s:4,p:'L',u:'U2',t:'pic',say:'Grandpa is very wise.',o:['🦉','👻','😠'],ex:'wise là thông thái, biết làm điều đúng.'},
+  {s:4,p:'L',u:'U1',t:'sent',say:'Yesterday I broke my pencil.',q:'What did I break?',o:['my pencil','my telescope','my rocket'],ex:'Bài nghe nói "I broke my pencil", nghĩa là tớ làm gãy bút chì.'},
+  {s:4,p:'L',u:'U2',t:'sent',say:'The monkey has a long tail, but it has no horns.',q:'What does the monkey have?',o:['a long tail','two horns','big wings'],ex:'Bài nghe nói khỉ có "a long tail" (đuôi dài) nhưng không có sừng.'},
+  {s:4,p:'L',u:'G',t:'sent',say:'Mum bought me a red kite.',q:'What did Mum buy?',o:['a red kite','a red rocket','a yellow kite'],ex:'Bài nghe nói mẹ đã mua "a red kite", nghĩa là một con diều màu đỏ.'},
+  {s:4,p:'V',u:'U1',t:'fill',q:'The astronaut can see the stars in ___.',o:['space','the shed','the button'],ex:'Các vì sao ở ngoài vũ trụ, vũ trụ là space.'},
+  {s:4,p:'V',u:'U1',t:'fill',q:"The machine made a ___ noise. We didn't know what it was.",o:['strange','wise','friendly'],ex:'strange là lạ, khó hiểu. Không biết đó là tiếng gì nên đó là tiếng động lạ.'},
+  {s:4,p:'V',u:'U1',t:'def',q:'Which word means a person who goes into space?',o:['astronaut','professor','rocket'],ex:'Người bay vào vũ trụ là astronaut (phi hành gia).'},
+  {s:4,p:'V',u:'G',t:'class',q:'Which word is a noun?',o:['telescope','push','strange'],ex:'telescope (kính thiên văn) là một đồ vật, nên là danh từ (noun).'},
+  {s:4,p:'V',u:'G',t:'past',q:'Choose the past tense of see.\nI ___ a dragon in the sky.',o:['saw','seed','sees'],ex:'see là động từ bất quy tắc. Quá khứ của see là saw.'},
+  {s:4,p:'V',u:'G',t:'past',q:'Choose the right word.\nThe astronauts ___ in the rocket.',o:['were','was'],ex:'The astronauts là nhiều người (giống they), nên dùng were.'},
+  {s:4,p:'V',u:'G',t:'conj',q:"Choose the right word.\nThe bear has fur ___ it doesn't have wings.",o:['but','and'],ex:'Hai ý khác nhau (có + không có) nên dùng but.'},
+  {s:4,p:'V',u:'G',t:'punct',q:'Which sentence is correct?',o:['"I can fly," said the dragon.','I can fly, said the dragon.','"i can fly" said the dragon'],ex:'Lời nói đặt trong dấu ngoặc kép, có dấu phẩy bên trong. Đầu câu viết hoa I.'},
+  // ================= BỘ 5 (trung bình) =================
+  {s:5,p:'L',u:'U2',t:'pic',say:'Look at the fur.',o:['🐻','🦋','🐾'],ex:'fur là lông của con vật. Con gấu có bộ lông dày.'},
+  {s:5,p:'L',u:'U1',t:'pic',say:'There is a button on the machine.',o:['🔘','🛖','🚀'],ex:'button là cái nút tròn trên máy. Bấm nút thì máy chạy.'},
+  {s:5,p:'L',u:'U2',t:'pic',say:'That story was scary!',o:['👻','🤗','🌸'],ex:'scary là đáng sợ. Con ma làm người ta sợ.'},
+  {s:5,p:'L',u:'U1',t:'sent',say:'The astronauts were in the rocket.',q:'Where were the astronauts?',o:['in the rocket','in the shed','in the garden'],ex:'Bài nghe nói các phi hành gia ở "in the rocket", tức là trong tên lửa.'},
+  {s:5,p:'L',u:'U2',t:'sent',say:'The fierce dragon flew over the house.',q:'What did the dragon do?',o:['It flew over the house.','It ran to school.','It ate a pizza.'],ex:'Bài nghe nói "flew over the house". flew là quá khứ của fly (bay).'},
+  {s:5,p:'L',u:'U1',t:'sent',say:'Please push the door. Move it away from you.',q:'What do you do to the door?',o:['push it','pull it','break it'],ex:'Đẩy ra xa mình là push.'},
+  {s:5,p:'V',u:'U1',t:'vpic',pic:'🕹️',q:'Which word matches the picture?',o:['handle','button','rocket'],ex:'Cần gạt để kéo trên máy là handle.'},
+  {s:5,p:'V',u:'U1',t:'fill',pic:'🐘',q:'Look! The elephant is very ___.',o:['large','strange','wise'],ex:'large là to, lớn. Con voi rất to.'},
+  {s:5,p:'V',u:'U2',t:'fill',q:'The dragon has big ___ above its eyes.',o:['eyebrows','eyelashes','claws'],ex:'Lông ở trên mắt là eyebrows (lông mày). eyelashes là lông mi, mọc trên mí mắt.'},
+  {s:5,p:'V',u:'G',t:'class',q:'What word class is the underlined word?\nThe astronaut _flew_ to space.',o:['verb','noun','adjective'],ex:'flew (đã bay) là hành động, nên là động từ (verb).'},
+  {s:5,p:'V',u:'G',t:'past',q:'Choose the past tense of write.\nBilly ___ a letter to Grandpa.',o:['wrote','writed','writes'],ex:'write là động từ bất quy tắc. Quá khứ của write là wrote.'},
+  {s:5,p:'V',u:'G',t:'past',q:'Choose the past tense of run.\nThe dog ___ to the shed.',o:['ran','runned','runs'],ex:'run là động từ bất quy tắc. Quá khứ của run là ran.'},
+  {s:5,p:'V',u:'G',t:'conj',q:"Choose the right word.\nI have a telescope ___ I don't have a rocket.",o:['but','and'],ex:'Hai ý khác nhau (có + không có) nên dùng but.'},
+  {s:5,p:'V',u:'G',t:'punct',q:'What is the name of this mark?\n,',o:['comma','question mark','exclamation mark'],ex:'Dấu , gọi là comma (dấu phẩy).'},
+  // ================= BỘ 6 (trung bình) =================
+  {s:6,p:'L',u:'U1',t:'pic',say:'We need a large shed.',o:['🛖','🔭','🌌'],ex:'shed là nhà kho nhỏ ở ngoài nhà để cất đồ.'},
+  {s:6,p:'L',u:'U2',t:'pic',say:'Look at its long neck.',o:['🦒','🐒','🐂'],ex:'neck là cái cổ, nối đầu với thân. Hươu cao cổ có cổ rất dài.'},
+  {s:6,p:'L',u:'U1',t:'pic',say:'I was surprised!',o:['😲','🤗','🦉'],ex:'surprised là ngạc nhiên, khi có chuyện mình không ngờ tới.'},
+  {s:6,p:'L',u:'U1',t:'sent',say:'Professor Inkspot looked at space with his telescope.',q:'What did the professor use?',o:['his telescope','his rocket','his machine'],ex:'Bài nghe nói "with his telescope", nghĩa là bằng kính thiên văn của ông.'},
+  {s:6,p:'L',u:'U1',t:'sent',say:'The dog broke my toy car.',q:'What did the dog break?',o:['my toy car','my pencil','my kite'],ex:'Bài nghe nói "broke my toy car". broke là quá khứ của break (làm vỡ).'},
+  {s:6,p:'L',u:'U2',t:'sent',say:'The dragon has big eyes and long eyelashes.',q:'What does the dragon have?',o:['long eyelashes','long claws','big horns'],ex:'Bài nghe nói "long eyelashes", nghĩa là lông mi dài.'},
+  {s:6,p:'V',u:'U1',t:'def',q:'What does surprised mean?',o:["how you feel when something happens that you don't expect",'very, very big','kind and safe to be around'],ex:'surprised là ngạc nhiên, cảm giác khi có chuyện mình không ngờ tới.'},
+  {s:6,p:'V',u:'U1',t:'fill',q:'Professor Inkspot works at a university. He is a ___.',o:['professor','astronaut','machine'],ex:'Người dạy ở trường đại học là professor (giáo sư).'},
+  {s:6,p:'V',u:'U2',t:'fill',q:'That dragon is ___. It wants to fight!',o:['fierce','friendly','wise'],ex:'fierce là hung dữ, nguy hiểm và muốn đánh nhau.'},
+  {s:6,p:'V',u:'G',t:'class',q:'Which word is an adjective?',o:['beautiful','wings','pull'],ex:'beautiful (đẹp) miêu tả sự vật, nên là tính từ (adjective).'},
+  {s:6,p:'V',u:'G',t:'past',q:'Choose the past tense of fly.\nThe bird ___ over the tree.',o:['flew','flied','flys'],ex:'fly là động từ bất quy tắc. Quá khứ của fly là flew.'},
+  {s:6,p:'V',u:'G',t:'past',q:'Choose the past tense of pull.\nDad ___ the handle.',o:['pulled','pulls','pull'],ex:'pull là động từ có quy tắc, thêm -ed thành pulled.'},
+  {s:6,p:'V',u:'G',t:'conj',q:'Choose the right word.\nThe rocket is large ___ beautiful.',o:['and','but'],ex:'large và beautiful đều là ý tốt giống nhau, nên dùng and.'},
+  {s:6,p:'V',u:'G',t:'punct',q:'Which sentence is correct?',o:['"Are you there?" asked Mike.','"Are you there," asked Mike.','Are you there? asked mike.'],ex:'Dấu chấm hỏi đặt bên trong ngoặc kép. Tên Mike viết hoa.'},
+  // ================= BỘ 7 (trung bình) =================
+  {s:7,p:'L',u:'U2',t:'pic',say:'It has two horns.',o:['🐂','🦋','🐻'],ex:'horns là sừng, thứ cứng và nhọn trên đầu một số con vật.'},
+  {s:7,p:'L',u:'U1',t:'pic',say:'He is a professor.',o:['🧑‍🏫','🧑‍🚀','⚙️'],ex:'professor là giáo sư, người dạy ở trường đại học.'},
+  {s:7,p:'L',u:'U2',t:'pic',say:'What a beautiful flower!',o:['🌸','👻','🦕'],ex:'beautiful là đẹp. Bông hoa rất đẹp.'},
+  {s:7,p:'L',u:'G',t:'sent',say:'I bought a new book yesterday.',q:'When did I buy the book?',o:['yesterday','today','at night'],ex:'Bài nghe nói "yesterday", nghĩa là hôm qua.'},
+  {s:7,p:'L',u:'G',t:'sent',say:'The children were at the park.',q:'Where were the children?',o:['at the park','in the shed','at school'],ex:'Bài nghe nói các bạn nhỏ ở "at the park", tức là ở công viên.'},
+  {s:7,p:'L',u:'U2',t:'sent',say:"The huge dragon has wings, but it can't fly.",q:'Can the dragon fly?',o:["No, it can't.",'Yes, it can.'],ex:'Bài nghe nói "it can\'t fly", nghĩa là nó không bay được.'},
+  {s:7,p:'V',u:'U1',t:'vpic',pic:'🌌',q:'Which word matches the picture?',o:['space','shed','button'],ex:'Bầu trời có các ngôi sao và hành tinh ngoài Trái Đất là space (vũ trụ).'},
+  {s:7,p:'V',u:'U1',t:'fill',q:'The astronaut went to space in a ___.',o:['rocket','shed','handle'],ex:'Muốn bay vào vũ trụ thì đi bằng tên lửa (rocket).'},
+  {s:7,p:'V',u:'U2',t:'def',q:'What is fur?',o:["an animal's hair",'sharp nails on paws','hard, pointy things on the head'],ex:'fur là lông của con vật.'},
+  {s:7,p:'V',u:'G',t:'class',q:'What word class is the underlined word?\nGrandpa is very _wise_.',o:['adjective','noun','verb'],ex:'wise miêu tả ông (thông thái), nên là tính từ (adjective).'},
+  {s:7,p:'V',u:'G',t:'past',q:'Choose the past tense of eat.\nThe dragon ___ ten pizzas!',o:['ate','eated','eats'],ex:'eat là động từ bất quy tắc. Quá khứ của eat là ate.'},
+  {s:7,p:'V',u:'G',t:'past',q:'Choose the right word.\nWe ___ surprised to see the dragon.',o:['were','was'],ex:'Với we, quá khứ của to be là were.'},
+  {s:7,p:'V',u:'G',t:'conj',q:"Choose the right word.\nI like the dragon's wings ___ I don't like its claws.",o:['but','and'],ex:'Hai ý khác nhau (thích + không thích) nên dùng but.'},
+  {s:7,p:'V',u:'G',t:'punct',q:'Which sentence is correct?\nlook at my rocket said Ben',o:['"Look at my rocket," said Ben.','Look at my rocket, said Ben.','"look at my rocket" said Ben.'],ex:'Lời nói đặt trong ngoặc kép, đầu câu viết hoa, dấu phẩy nằm trong ngoặc.'},
+  // ================= BỘ 8 (sát đề thi) =================
+  {s:8,p:'L',u:'U1',t:'pic',say:'Professor Inkspot looked through his telescope.',o:['🔭','🚀','⚙️'],ex:'telescope là kính thiên văn. Giáo sư nhìn qua kính thiên văn.'},
+  {s:8,p:'L',u:'U2',t:'pic',say:'It flew with its beautiful wings.',o:['🦋','🐾','🦒'],ex:'wings là đôi cánh, dùng để bay.'},
+  {s:8,p:'L',u:'U1',t:'pic',say:'The astronaut was in the rocket. The rocket was very large.',q:'Listen. What was very large?',o:['🚀','🧑‍🚀','🛖'],ex:'Bài nghe nói "The rocket was very large", tức là tên lửa rất to.'},
+  {s:8,p:'L',u:'U1',t:'sent',say:'Billy pushed the red button and the machine started.',q:'What colour was the button?',o:['red','yellow','blue'],ex:'Bài nghe nói "the red button", nghĩa là cái nút màu đỏ.'},
+  {s:8,p:'L',u:'U2',t:'sent',say:'The dragon is fierce. It has sharp claws and it can breathe fire.',q:'Which word describes the dragon?',o:['fierce','friendly','wise'],ex:'Bài nghe nói "The dragon is fierce", nghĩa là con rồng hung dữ.'},
+  {s:8,p:'L',u:'G',t:'sent',say:"Mum bought a telescope, but she didn't buy a rocket.",q:'What did Mum buy?',o:['a telescope','a rocket','a telescope and a rocket'],ex:'Mẹ mua kính thiên văn (telescope) nhưng không mua tên lửa.'},
+  {s:8,p:'V',u:'U1',t:'fill',q:'Oh no! The machine ___ yesterday.',o:['broke','break','breaks'],ex:'Có yesterday nên dùng quá khứ. Quá khứ của break là broke.'},
+  {s:8,p:'V',u:'U2',t:'fill',q:"The bear's ___ keeps it warm.",o:['fur','horns','wings'],ex:'Bộ lông (fur) giữ ấm cho con gấu.'},
+  {s:8,p:'V',u:'U1',t:'def',q:'Which word means everywhere outside Earth, where there are planets, moons and stars?',o:['space','shed','rocket'],ex:'space là vũ trụ, nơi có các hành tinh, mặt trăng và ngôi sao.'},
+  {s:8,p:'V',u:'G',t:'class',q:'What word class is the underlined word?\nThe _astronaut_ looked at the moon.',o:['noun','verb','adjective'],ex:'astronaut là một người, nên là danh từ (noun).'},
+  {s:8,p:'V',u:'G',t:'past',q:'Which sentence is in the past tense?',o:['I found a strange rocket.','I find a strange rocket.','I can find a strange rocket.'],ex:'found là quá khứ của find, nên câu này ở thì quá khứ.'},
+  {s:8,p:'V',u:'G',t:'past',q:'Which past tense verb is regular (ends with -ed)?',o:['returned','went','saw'],ex:'returned có đuôi -ed nên là động từ có quy tắc. went và saw là bất quy tắc.'},
+  {s:8,p:'V',u:'G',t:'conj',q:'Choose the right word.\nMy dragon has wings ___ it has horns.',o:['and','but'],ex:'Hai ý giống nhau (có + có) nên dùng and.'},
+  {s:8,p:'V',u:'G',t:'punct',q:"Which sentence is correct?\nit's time to fly shouted the astronaut",o:['"It\'s time to fly!" shouted the astronaut.',"It's time to fly! shouted the astronaut.",'"it\'s time to fly" shouted the astronaut'],ex:'Lời nói nằm trong ngoặc kép, viết hoa chữ đầu, dấu ! nằm trong ngoặc.'},
+  // ================= BỘ 9 (sát đề thi) =================
+  {s:9,p:'L',u:'U2',t:'pic',say:'The fierce dog wanted to fight.',o:['😠','🤗','🌸'],ex:'fierce là hung dữ, muốn đánh nhau.'},
+  {s:9,p:'L',u:'U2',t:'pic',say:"Don't touch the cat's sharp claws!",o:['🐾','🦒','🦋'],ex:'claws là móng vuốt sắc trên chân một số con vật.'},
+  {s:9,p:'L',u:'U2',t:'pic',say:'It was giant! It was very, very big.',o:['🦕','🦉','🤗'],ex:'giant là khổng lồ, rất rất to.'},
+  {s:9,p:'L',u:'G',t:'sent',say:'Dan threw the ball, and the dog ran after it.',q:'Who threw the ball?',o:['Dan','the dog','Ben'],ex:'Bài nghe nói "Dan threw the ball". threw là quá khứ của throw (ném).'},
+  {s:9,p:'L',u:'U1',t:'sent',say:'The rocket was large, but the astronaut was small.',q:'What was small?',o:['the astronaut','the rocket','the shed'],ex:'Bài nghe nói "the astronaut was small", tức là phi hành gia nhỏ.'},
+  {s:9,p:'L',u:'U2',t:'sent',say:'The wise old dragon woke up and heard a strange noise.',q:'What did the dragon hear?',o:['a strange noise','a friendly song','a big rocket'],ex:'Bài nghe nói "heard a strange noise", nghĩa là nghe thấy một tiếng động lạ.'},
+  {s:9,p:'V',u:'U1',t:'fill',q:"I opened the box and saw a dragon! I didn't expect it. I was very ___.",o:['surprised','large','huge'],ex:'Gặp chuyện không ngờ tới thì mình thấy ngạc nhiên (surprised).'},
+  {s:9,p:'V',u:'U2',t:'def',q:'What are eyelashes?',o:['the hair that grows on your eyelids','the row of hair above your eyes',"an animal's hair"],ex:'eyelashes là lông mi, mọc trên mí mắt. Hàng lông trên mắt là eyebrows.'},
+  {s:9,p:'V',u:'U1',t:'fill',q:'The handle is far away. ___ it closer to you.',o:['Pull','Push','Break'],ex:'Kéo một vật lại gần mình là pull.'},
+  {s:9,p:'V',u:'G',t:'class',q:'The huge dragon flew over the shed.\nWhich word is an adjective?',o:['huge','dragon','flew'],ex:'huge miêu tả con rồng, nên là tính từ. dragon là danh từ, flew là động từ.'},
+  {s:9,p:'V',u:'G',t:'past',q:'Choose the past tense of think.\nI ___ the dragon was scary.',o:['thought','thinked','thinks'],ex:'think là động từ bất quy tắc. Quá khứ của think là thought.'},
+  {s:9,p:'V',u:'G',t:'past',q:'Choose the right word.\nMy friends and I ___ in the rocket.',o:['were','was'],ex:'My friends and I là nhiều người (giống we), nên dùng were.'},
+  {s:9,p:'V',u:'G',t:'conj',q:'Choose the right word.\nI hate scary stories ___ I hate ghosts.',o:['and','but'],ex:'Hai ý giống nhau (ghét + ghét) nên dùng and.'},
+  {s:9,p:'V',u:'G',t:'punct',q:'Which sentence is correct?',o:['Billy and Khoi were in the park.','billy and khoi were in the park.','Billy and khoi were in the park'],ex:'Tên riêng Billy và Khoi đều viết hoa. Cuối câu có dấu chấm.'},
+  // ================= BỘ 10 (sát đề thi) =================
+  {s:10,p:'L',u:'U1',t:'pic',say:'There is a handle on the machine. Pull it!',q:'Listen. What do you pull?',o:['🕹️','🔘','🔭'],ex:'handle là cần gạt trên máy. Kéo cần gạt thì máy chạy.'},
+  {s:10,p:'L',u:'U2',t:'pic',say:'Look! The dragon can breathe fire!',o:['🐉🔥','🐒','🦒'],ex:'breathe fire là phun lửa ra từ miệng.'},
+  {s:10,p:'L',u:'U2',t:'pic',say:"The bear's fur was thick and brown.",o:['🐻','🐂','🦋'],ex:'fur là lông của con vật. Gấu có bộ lông dày màu nâu.'},
+  {s:10,p:'L',u:'G',t:'sent',say:'Ben stood up. Then he said, "I can see the rocket!"',q:'What did Ben see?',o:['the rocket','the telescope','the astronaut'],ex:'Bài nghe nói "I can see the rocket", nghĩa là Ben nhìn thấy tên lửa.'},
+  {s:10,p:'L',u:'U1',t:'sent',say:'Grandpa found a strange machine in the shed.',q:'Where did Grandpa find the machine?',o:['in the shed','in space','in the garden'],ex:'Bài nghe nói "in the shed". found là quá khứ của find (tìm thấy).'},
+  {s:10,p:'L',u:'U2',t:'sent',say:"The dragon has long eyebrows, but it doesn't have fur.",q:'What does the dragon have?',o:['long eyebrows','thick fur','long eyelashes'],ex:'Bài nghe nói rồng có "long eyebrows" (lông mày dài) nhưng không có lông.'},
+  {s:10,p:'V',u:'U1',t:'fill',q:'Professor Inkspot looked at the moon through his ___.',o:['telescope','button','handle'],ex:'Nhìn mặt trăng ở rất xa thì dùng kính thiên văn (telescope).'},
+  {s:10,p:'V',u:'U2',t:'def',q:'Which word means hard, pointy things on the head of some animals?',o:['horns','claws','eyebrows'],ex:'horns là sừng, cứng và nhọn, mọc trên đầu.'},
+  {s:10,p:'V',u:'U2',t:'fill',q:'The dark shed was ___ at night.',o:['scary','friendly','wise'],ex:'Nhà kho tối vào ban đêm làm mình sợ, nên là scary (đáng sợ).'},
+  {s:10,p:'V',u:'G',t:'class',q:'Which group has only verbs?',o:['push, pull, climb','rocket, push, huge','wise, eat, shed'],ex:'push, pull, climb đều là hành động nên đều là động từ.'},
+  {s:10,p:'V',u:'G',t:'past',q:'Choose the past tense of wake up.\nThis morning, I ___ at seven.',o:['woke up','waked up','wake up'],ex:'wake up là động từ bất quy tắc. Quá khứ của wake up là woke up.'},
+  {s:10,p:'V',u:'G',t:'past',q:'Which sentence is correct?',o:['They were in the rocket.','They was in the rocket.','They is in the rocket.'],ex:'Với they, quá khứ của to be là were.'},
+  {s:10,p:'V',u:'G',t:'conj',q:'Choose the right word.\nDragons can fly ___ they can breathe fire.',o:['and','but'],ex:'Hai ý giống nhau (làm được + làm được) nên dùng and.'},
+  {s:10,p:'V',u:'G',t:'punct',q:'Which sentence is correct?',o:['"Help!" shouted the astronaut.','Help! shouted the astronaut.','"help?" shouted the astronaut'],ex:'Lời nói nằm trong ngoặc kép, viết hoa chữ đầu, dấu ! nằm trong ngoặc.'}
+  ],
+
+  passages: [
+  // ---- Bộ 1 ----
+  {s:1,u:'U1',text:'Professor Inkspot has a shed. In the shed, there is a large telescope. He looks at the stars and the moon. He is very happy.',qs:[
+    {q:'What does Professor Inkspot have in his shed?',o:['a large telescope','a red rocket','a big machine'],ex:'Bài đọc viết: "In the shed, there is a large telescope."'},
+    {q:'What does he look at?',o:['the stars and the moon','the cat and the dog','the flowers'],ex:'Bài đọc viết: "He looks at the stars and the moon."'},
+    {q:'How does he feel?',o:['happy','scary','fierce'],ex:'Bài đọc viết: "He is very happy."'}]},
+  {s:1,u:'U2',text:'This is a Chinese dragon. It is huge. It has two horns and a long tail. It has big wings. It is a friendly dragon.',qs:[
+    {q:'How many horns does the dragon have?',o:['two','one','three'],ex:'Bài đọc viết: "It has two horns", tức là hai cái sừng.'},
+    {q:'The dragon has a long ___.',o:['tail','neck','claws'],ex:'Bài đọc viết: "a long tail", tức là cái đuôi dài.'},
+    {q:'The dragon is ___.',o:['friendly','fierce','scary'],ex:'Bài đọc viết: "It is a friendly dragon."'}]},
+  // ---- Bộ 2 ----
+  {s:2,u:'U1',text:'Billy has a toy rocket. It is red and yellow. He pushes the button and the rocket goes up! Billy is surprised.',qs:[
+    {q:'What colour is the rocket?',o:['red and yellow','blue and green','brown'],ex:'Bài đọc viết: "It is red and yellow."'},
+    {q:'What does Billy push?',o:['the button','the handle','the door'],ex:'Bài đọc viết: "He pushes the button."'},
+    {q:'How does Billy feel?',o:['surprised','wise','fierce'],ex:'Bài đọc viết: "Billy is surprised", tức là Billy ngạc nhiên.'}]},
+  {s:2,u:'U2',text:'Look at the bear. It has thick brown fur. It has sharp claws on its paws. The bear is big, but it is friendly.',qs:[
+    {q:'What does the bear have on its paws?',o:['sharp claws','wings','horns'],ex:'Bài đọc viết: "sharp claws on its paws".'},
+    {q:"The bear's fur is ___.",o:['thick and brown','short and yellow','long and blue'],ex:'Bài đọc viết: "thick brown fur", tức là lông dày màu nâu.'},
+    {q:'The bear is big, but it is ___.',o:['friendly','fierce','scary'],ex:'Bài đọc viết: "The bear is big, but it is friendly."'}]},
+  // ---- Bộ 3 ----
+  {s:3,u:'U1',text:'Dad has a shed in the garden. In the shed, there is a big machine. It has a red button and a handle. Dad pulls the handle.',qs:[
+    {q:'Where is the shed?',o:['in the garden','in space','at school'],ex:'Bài đọc viết: "a shed in the garden".'},
+    {q:'What colour is the button?',o:['red','yellow','blue'],ex:'Bài đọc viết: "a red button".'},
+    {q:'What does Dad pull?',o:['the handle','the button','the door'],ex:'Bài đọc viết: "Dad pulls the handle."'}]},
+  {s:3,u:'U2',text:"This dragon is small. It has big eyes and long eyelashes. It can fly, but it can't breathe fire. It is friendly.",qs:[
+    {q:'The dragon has long ___.',o:['eyelashes','horns','claws'],ex:'Bài đọc viết: "long eyelashes", tức là lông mi dài.'},
+    {q:'Can the dragon breathe fire?',o:["No, it can't.",'Yes, it can.'],ex:'Bài đọc viết: "it can\'t breathe fire", tức là nó không phun lửa được.'},
+    {q:'The dragon is ___.',o:['small','huge','giant'],ex:'Bài đọc viết: "This dragon is small."'}]},
+  // ---- Bộ 4 ----
+  {s:4,u:'U1',text:'Professor Inkspot was in his shed. He pushed a big button on his machine. The machine made a strange noise. Then he saw a small rocket! The professor was very surprised.',qs:[
+    {q:'Where was Professor Inkspot?',o:['in his shed','in space','at school'],ex:'Bài đọc viết: "Professor Inkspot was in his shed."'},
+    {q:'What did he push?',o:['a big button','a handle','a door'],ex:'Bài đọc viết: "He pushed a big button on his machine."'},
+    {q:'How did the professor feel?',o:['surprised','fierce','wise'],ex:'Bài đọc viết: "The professor was very surprised."'}]},
+  {s:4,u:'U2',text:'This is a Chinese dragon. It has a long body and a long tail. It has two horns on its head and sharp claws on its paws. It is not fierce. It is wise and friendly.',qs:[
+    {q:'Where are the horns?',o:['on its head','on its tail','on its paws'],ex:'Bài đọc viết: "two horns on its head".'},
+    {q:'The dragon has sharp ___ on its paws.',o:['claws','wings','eyebrows'],ex:'Bài đọc viết: "sharp claws on its paws".'},
+    {q:'Which words describe the dragon?',o:['wise and friendly','fierce and scary','small and strange'],ex:'Bài đọc viết: "It is not fierce. It is wise and friendly."'}]},
+  // ---- Bộ 5 ----
+  {s:5,u:'U1',text:'Khoi went to the park with Dad. Dad bought him a toy telescope. At night, Khoi looked at the sky. "I can see a big star!" said Khoi. He was very happy.',qs:[
+    {q:'Where did Khoi go?',o:['to the park','to school','to space'],ex:'Bài đọc viết: "Khoi went to the park with Dad."'},
+    {q:'What did Dad buy?',o:['a toy telescope','a toy rocket','a toy car'],ex:'Bài đọc viết: "Dad bought him a toy telescope."'},
+    {q:'What did Khoi see?',o:['a big star','a dragon','an astronaut'],ex:'Khoi nói: "I can see a big star!"'}]},
+  {s:5,u:'U2',text:'The dragon in my book is green. It has big wings and a long neck. It can fly and it can breathe fire. It looks scary, but it is friendly to children.',qs:[
+    {q:'What colour is the dragon?',o:['green','red','brown'],ex:'Bài đọc viết: "The dragon in my book is green."'},
+    {q:'The dragon has a long ___.',o:['neck','eyelashes','fur'],ex:'Bài đọc viết: "a long neck", tức là cái cổ dài.'},
+    {q:'The dragon looks ___, but it is friendly.',o:['scary','beautiful','wise'],ex:'Bài đọc viết: "It looks scary, but it is friendly to children."'}]},
+  // ---- Bộ 6 ----
+  {s:6,u:'U1',text:"Yesterday, Ben and Dan were in Grandpa's shed. They found an old machine. It had a button and a handle. Ben pushed the button, but nothing happened. Then Dan pulled the handle. The machine broke! The boys were surprised.",qs:[
+    {q:'Where were Ben and Dan?',o:["in Grandpa's shed",'in space','at school'],ex:'Bài đọc viết: "Ben and Dan were in Grandpa\'s shed."'},
+    {q:'Who pulled the handle?',o:['Dan','Ben','Grandpa'],ex:'Bài đọc viết: "Then Dan pulled the handle."'},
+    {q:'What happened to the machine?',o:['It broke.','It flew.','It was huge.'],ex:'Bài đọc viết: "The machine broke!", tức là cái máy bị hỏng.'}]},
+  {s:6,u:'U2',text:"Kim has a cat and a dog. The cat has thick fur and sharp claws. The dog has a long tail. Kim likes the cat, but she doesn't like the dog. The dog is not friendly.",qs:[
+    {q:'The cat has thick ___.',o:['fur','horns','wings'],ex:'Bài đọc viết: "The cat has thick fur."'},
+    {q:'Which animal has a long tail?',o:['the dog','the cat','the bird'],ex:'Bài đọc viết: "The dog has a long tail."'},
+    {q:'Does Kim like the dog?',o:["No, she doesn't.",'Yes, she does.'],ex:'Bài đọc viết: "she doesn\'t like the dog".'}]},
+  // ---- Bộ 7 ----
+  {s:7,u:'U1',text:'Mai wants to be an astronaut. She has a toy rocket and a toy telescope. Every night, she looks at the stars. One day, she wants to fly to space. Her teacher says, "You can do it!"',qs:[
+    {q:'What does Mai want to be?',o:['an astronaut','a professor','a teacher'],ex:'Bài đọc viết: "Mai wants to be an astronaut."'},
+    {q:'What does Mai look at every night?',o:['the stars','the garden','the dragon'],ex:'Bài đọc viết: "Every night, she looks at the stars."'},
+    {q:'Where does Mai want to fly?',o:['to space','to the park','to school'],ex:'Bài đọc viết: "she wants to fly to space".'}]},
+  {s:7,u:'U2',text:'Yesterday, Lan saw a dragon show in the park. The dragon was huge. It was red and yellow, with long eyebrows and big eyes. The children were surprised, but they were not scared.',qs:[
+    {q:'Where was the dragon show?',o:['in the park','at school','in a shed'],ex:'Bài đọc viết: "a dragon show in the park".'},
+    {q:'What colour was the dragon?',o:['red and yellow','green and blue','brown'],ex:'Bài đọc viết: "It was red and yellow."'},
+    {q:'How did the children feel?',o:['surprised','scared','fierce'],ex:'Bài đọc viết: "The children were surprised, but they were not scared."'}]},
+  // ---- Bộ 8 ----
+  {s:8,u:'U1',text:'Professor Inkspot had a large machine in his shed. It had a big handle and many buttons. "This machine can go to space!" said the professor. He pulled the handle. Then he pushed a green button. Bang! The machine broke. The professor was surprised, but he was not sad.',qs:[
+    {q:'Where was the machine?',o:['in the shed','in space','in the garden'],ex:'Bài đọc viết: "a large machine in his shed".'},
+    {q:'What did the professor do first?',o:['He pulled the handle.','He pushed a green button.','He broke the machine.'],ex:'Đầu tiên ông kéo cần gạt, sau đó (Then) mới bấm nút xanh.'},
+    {q:'How did the professor feel at the end?',o:['surprised, but not sad','very sad','fierce'],ex:'Bài đọc viết: "The professor was surprised, but he was not sad."'}]},
+  {s:8,u:'U2',text:"Chinese dragons are not like other dragons. They have long bodies, but they don't have wings. They can't breathe fire, but they can fly in the sky. They have horns, long eyebrows and sharp claws. People think Chinese dragons are wise and friendly.",qs:[
+    {q:'Do Chinese dragons have wings?',o:["No, they don't.",'Yes, they do.'],ex:'Bài đọc viết: "they don\'t have wings".'},
+    {q:'What can Chinese dragons do?',o:['fly in the sky','breathe fire','run to school'],ex:'Bài đọc viết: "they can fly in the sky". Chúng không phun lửa được.'},
+    {q:'People think Chinese dragons are ___.',o:['wise and friendly','fierce and scary','huge and strange'],ex:'Bài đọc viết: "People think Chinese dragons are wise and friendly."'}]},
+  // ---- Bộ 9 ----
+  {s:9,u:'U1',text:'My name is Khoi. Yesterday, I met an astronaut at school. She was very friendly. "Space is beautiful," she said. "From space, you can see the Earth." After school, I wrote a letter to her. Now I want to be an astronaut too!',qs:[
+    {q:'Who did Khoi meet?',o:['an astronaut','a professor','a dragon'],ex:'Bài đọc viết: "I met an astronaut at school."'},
+    {q:'What did the astronaut say about space?',o:['It is beautiful.','It is scary.','It is small.'],ex:'Cô phi hành gia nói: "Space is beautiful."'},
+    {q:'What did Khoi do after school?',o:['He wrote a letter.','He flew a rocket.','He bought a telescope.'],ex:'Bài đọc viết: "After school, I wrote a letter to her."'}]},
+  {s:9,u:'U2',text:'In my book, there is a story about a dragon. The dragon is huge and it has big horns. At first, the children think it is scary. But the dragon is wise. It helps the children. It finds their dog! Now the children and the dragon are friends.',qs:[
+    {q:'At first, what do the children think?',o:['The dragon is scary.','The dragon is small.','The dragon is friendly.'],ex:'Bài đọc viết: "At first, the children think it is scary."'},
+    {q:'What does the dragon find?',o:["the children's dog",'a rocket','a telescope'],ex:'Bài đọc viết: "It finds their dog!"'},
+    {q:'Which word describes the dragon in the story?',o:['wise','small','fierce'],ex:'Bài đọc viết: "But the dragon is wise." Lúc đầu các bạn chỉ nghĩ nó đáng sợ thôi.'}]},
+  // ---- Bộ 10 ----
+  {s:10,u:'U1',text:'On Saturday, Lan went to see Professor Inkspot. He was in his shed with a large telescope. "Look through it," said the professor. Lan looked and saw a rocket in space! "An astronaut is in that rocket," he said. Lan was surprised. She thought space was very beautiful.',qs:[
+    {q:'Where was the professor?',o:['in his shed','in a rocket','at school'],ex:'Bài đọc viết: "He was in his shed with a large telescope."'},
+    {q:'What did Lan see through the telescope?',o:['a rocket in space','a dragon in the sky','a shed in the garden'],ex:'Bài đọc viết: "Lan looked and saw a rocket in space!"'},
+    {q:'What did Lan think about space?',o:['It was very beautiful.','It was strange and scary.','It was very small.'],ex:'Bài đọc viết: "She thought space was very beautiful."'}]},
+  {s:10,u:'U2',text:"Red Dragon was huge and fierce. It had sharp claws and it breathed fire at everyone. Blue Dragon was small, but it was wise and friendly. The children liked Blue Dragon, but they didn't like Red Dragon.",qs:[
+    {q:'Which dragon was huge?',o:['Red Dragon','Blue Dragon','both dragons'],ex:'Bài đọc viết: "Red Dragon was huge and fierce."'},
+    {q:'Blue Dragon was small, but it was ___.',o:['wise and friendly','huge and fierce','scary'],ex:'Bài đọc viết: "Blue Dragon was small, but it was wise and friendly."'},
+    {q:'Which dragon did the children like?',o:['Blue Dragon','Red Dragon','both dragons'],ex:'Bài đọc viết: "The children liked Blue Dragon".'}]}
+  ]
+};
+if (typeof module !== 'undefined') module.exports = QUESTION_BANK;
+
+</script>
+<script>
+(function(){
+'use strict';
+const BANK = QUESTION_BANK;
+const LEVEL = s => s<=3 ? 'Cơ bản' : s<=7 ? 'Trung bình' : 'Sát đề thi';
+const PART = {L:'Phần 1 · Nghe', V:'Phần 2 · Từ vựng và ngữ pháp', R:'Phần 3 · Đọc hiểu'};
+const UNIT = {U1:"Unit 1 · Professor Inkspot's Telescope", U2:'Unit 2 · Chinese Dragons', G:'Ngữ pháp'};
+const EMOJI = {'🔭':'telescope','🚀':'rocket','🛖':'shed','🔘':'button','⚙️':'machine','🕹️':'handle','🌌':'space','🧑‍🏫':'professor','🧑‍🚀':'astronaut','🐘':'large','😲':'surprised',
+  '🐾':'claws','🐒':'tail','🦒':'neck','🐂':'horns','🦋':'wings','🐻':'fur','🐉🔥':'breathe fire','😠':'fierce','🦕':'huge','🤗':'friendly','🌸':'beautiful','👻':'scary','🦉':'wise'};
+const GLOSS = {professor:'giáo sư',shed:'nhà kho nhỏ',telescope:'kính thiên văn',strange:'lạ',button:'nút bấm',machine:'máy móc',large:'to, lớn',space:'vũ trụ',
+  pull:'kéo',push:'đẩy',handle:'cần gạt',astronaut:'phi hành gia',rocket:'tên lửa',break:'làm vỡ',broke:'đã làm vỡ (quá khứ của break)',surprised:'ngạc nhiên',
+  claws:'móng vuốt',eyebrows:'lông mày',eyelashes:'lông mi',tail:'cái đuôi',neck:'cái cổ',horns:'sừng',wings:'đôi cánh',fur:'lông thú','breathe fire':'phun lửa',
+  fierce:'hung dữ',giant:'khổng lồ',huge:'khổng lồ',friendly:'thân thiện',beautiful:'đẹp',scary:'đáng sợ',wise:'thông thái',
+  bought:'đã mua (quá khứ của buy)',was:'quá khứ của am / is',were:'quá khứ của are',jumped:'đã nhảy',pushed:'đã đẩy',pulled:'đã kéo',returned:'đã trở về',
+  ran:'đã chạy (run)',ate:'đã ăn (eat)',saw:'đã nhìn thấy (see)',wrote:'đã viết (write)',flew:'đã bay (fly)',thought:'đã nghĩ (think)',found:'đã tìm thấy (find)','woke up':'đã thức dậy (wake up)',
+  'and / but':'and nối hai ý giống nhau, but nối hai ý khác nhau','dấu câu':'chữ hoa, dấu . ? , ! và ngoặc kép','noun / verb / adjective':'danh từ, động từ, tính từ','thì quá khứ':'việc đã xảy ra'};
+const FOCUS = ['breathe fire','professor','shed','telescope','strange','button','machine','large','space','pull','push','handle','astronaut','rocket','break','broke','surprised',
+  'claws','eyebrows','eyelashes','tail','neck','horns','wings','fur','fierce','giant','huge','friendly','beautiful','scary','wise','bought'];
+const PRAISE = ['Giỏi quá!','Đúng rồi!','Tuyệt vời!','Con làm đúng rồi!','Chính xác!'];
+
+// ---------- Ngân hàng câu, gán mã cố định ----------
+const ALL = [], BY = {};
+(function(){
+  const cnt = {};
+  BANK.questions.forEach(q => { const k = q.s+'-'+q.p; cnt[k]=(cnt[k]||0)+1; const it = Object.assign({}, q, {id:k+cnt[k]}); ALL.push(it); BY[it.id]=it; });
+  BANK.passages.forEach((ps,pi) => { ps.pid = pi; ps.qs.forEach((q,j) => { const it = Object.assign({}, q, {id:ps.s+'-R'+pi+'-'+(j+1), s:ps.s, p:'R', u:ps.u, t:'read', passage:ps}); ALL.push(it); BY[it.id]=it; }); });
+})();
+
+// ---------- Lưu tiến độ ----------
+const KEY = 'luyenthi_tienganh_lop3_hk1';
+const defaults = () => ({name:'', showTimer:false, lastPos:{}, wrong:{}, hist:{}, log:[], miss:{}});
+let st;
+try { st = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { st = defaults(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+
+// ---------- Tiện ích ----------
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtQ = s => esc(s).replace(/_([^_\s][^_]*?)_/g,'<u>$1</u>').replace(/___/g,'_____').replace(/\n/g,'<br>');
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick = (a,n) => shuffle(a).slice(0,n);
+const fmt = x => (Math.round(x*10)/10).toString().replace('.',',');
+const kid = () => st.name ? st.name : 'con';
+const Kid = () => st.name ? st.name : 'Con';
+const starsOf = sc => sc>=9 ? 3 : sc>=7 ? 2 : 1;
+const starHtml = (n, cls) => '<span class="'+(cls||'stars')+'">'+[1,2,3].map(i=>i<=n?'★':'<span class="off">★</span>').join('')+'</span>';
+const hasWord = (txt,w) => new RegExp('(^|[^a-z])'+w.replace(' ','\\s+')+'([^a-z]|$)','i').test(txt||'');
+const now = () => Date.now();
+const SESSION = {start: now(), done: 0, warned25: false};
+
+// ---------- Giọng đọc ----------
+let voice = null, voiceReady = false;
+function pickVoice(){
+  if (!('speechSynthesis' in window)) { voice = null; return; }
+  const vs = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+  voice = vs.find(v => /^en[-_]US/i.test(v.lang) && v.localService) || vs.find(v => /^en[-_]US/i.test(v.lang)) ||
+          vs.find(v => /^en[-_]GB/i.test(v.lang)) || vs[0] || null;
+}
+function initVoice(){
+  pickVoice();
+  if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); voiceReady = true; onVoice(); };
+  setTimeout(() => { pickVoice(); voiceReady = true; onVoice(); }, 1500);
+}
+function onVoice(){ const b = document.getElementById('voiceBanner'); if (b) b.outerHTML = voiceBanner(); }
+function speak(text, slow){
+  if (!voice) return false;
+  speechSynthesis.cancel();
+  setTimeout(() => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = voice; u.lang = voice.lang.replace('_','-'); u.rate = slow ? 0.6 : 0.85;
+    speechSynthesis.speak(u);
+  }, 60);
+  return true;
+}
+const GUIDE = `<div class="box"><h3>Cách cài giọng đọc tiếng Anh</h3>
+<b>iPad (Safari):</b><ol><li>Mở Cài đặt, chọn Trợ năng.</li><li>Chọn Nội dung được đọc, rồi Giọng nói.</li><li>Chọn Tiếng Anh, chọn một giọng (ví dụ Samantha) và tải về.</li><li>Đóng hẳn Safari rồi mở lại file.</li></ol>
+<b>Máy tính bảng Android (Chrome):</b><ol><li>Mở Cài đặt, tìm mục "Chuyển văn bản thành giọng nói" (thường trong Quản lý chung hoặc Hệ thống, Ngôn ngữ).</li><li>Chọn công cụ ưu tiên là Google.</li><li>Bấm bánh răng, chọn Cài đặt dữ liệu giọng nói, tải English (United States).</li><li>Đóng hẳn Chrome rồi mở lại file.</li></ol></div>`;
+function voiceBanner(){
+  if (voice || !voiceReady) return '<div id="voiceBanner"></div>';
+  return `<div id="voiceBanner" class="banner"><b>Máy chưa có giọng đọc tiếng Anh.</b><br>Phần Nghe cần giọng tiếng Anh. Bố mẹ vào Góc phụ huynh để xem cách cài. Trong lúc chờ, bố mẹ giữ nút "Bố mẹ đọc giúp" 2 giây để đọc cho con nghe.</div>`;
+}
+
+// ---------- Hộp thoại ----------
+function modal(html, buttons){
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="in">'+html+'<div class="row" style="margin-top:16px">'+buttons.map((b,i)=>`<button class="btn ${b.cls||''}" data-i="${i}" style="flex:1">${b.label}</button>`).join('')+'</div></div>';
+  m.querySelectorAll('[data-i]').forEach(el => el.onclick = () => { m.remove(); const f = buttons[+el.dataset.i].fn; if (f) f(); });
+  document.body.appendChild(m);
+}
+function holdButton(el, ms, done){
+  let t = null;
+  const start = e => { e.preventDefault(); el.classList.add('holding'); t = setTimeout(() => { t = null; el.classList.remove('holding'); done(); }, ms); };
+  const end = () => { if (t) { clearTimeout(t); t = null; } el.classList.remove('holding'); };
+  el.addEventListener('pointerdown', start);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => el.addEventListener(ev, end));
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+// ---------- Màn hình chính ----------
+let setMode = 'practice';
+function home(){
+  stopTimer();
+  const nWrong = Object.keys(st.wrong).filter(id => BY[id]).length;
+  $app.innerHTML = `
+    <h1>Ôn thi tiếng Anh lớp 3</h1>
+    <p class="muted" style="margin:0">Học kỳ 1 · Unit 1, Unit 2 và Ngữ pháp</p>
+    <p style="font-size:24px;margin:14px 0 0">Chào ${esc(kid())}! Hôm nay mình học gì nhé?</p>
+    ${voiceBanner()}
+    <div class="menu">
+      <button class="btn pri" id="mSets"><span class="ico">📚</span><span>Làm theo bộ<span class="sub">10 bộ đề, mỗi bộ 20 câu</span></span></button>
+      <button class="btn" id="mUnit"><span class="ico">🧩</span><span>Luyện theo Unit<span class="sub">Unit 1, Unit 2 hoặc Ngữ pháp</span></span></button>
+      <button class="btn" id="mRand"><span class="ico">🎲</span><span>Đề ngẫu nhiên<span class="sub">20 câu trộn từ cả 10 bộ</span></span></button>
+      <button class="btn" id="mWrong" ${nWrong?'':'disabled'}><span class="ico">🔁</span><span>Ôn câu sai<span class="sub">${nWrong ? nWrong+' câu đang chờ con ôn lại' : 'Chưa có câu nào cần ôn'}</span></span></button>
+      <button class="btn hold" id="mParent"><span class="ico">👪</span><span>Góc phụ huynh<span class="sub">Bố mẹ giữ nút 2 giây để vào</span></span></button>
+    </div>`;
+  document.getElementById('mSets').onclick = setsScreen;
+  document.getElementById('mUnit').onclick = unitScreen;
+  document.getElementById('mRand').onclick = () => startQuiz(buildRandom(), {title:'Đề ngẫu nhiên', mode:'practice', kind:'random'});
+  document.getElementById('mWrong').onclick = () => startQuiz(buildWrong(), {title:'Ôn câu sai', mode:'practice', kind:'review'});
+  holdButton(document.getElementById('mParent'), 2000, parent);
+}
+
+function setsScreen(){
+  const card = s => { const h = st.hist[s]; return `<button class="btn setcard" data-s="${s}"><span style="font-size:26px">Bộ ${s}</span><span class="lv">${LEVEL(s)}</span>${h ? starHtml(starsOf(h.best))+'<span class="lv">Cao nhất '+fmt(h.best)+' điểm</span>' : '<span class="lv">Chưa làm</span>'}</button>`; };
+  $app.innerHTML = `
+    <div class="topbar"><button class="btn small" id="back">← Trang chính</button><span class="title"></span></div>
+    <h2>Chọn bộ đề</h2>
+    <div class="seg" id="seg"><button data-m="practice" class="${setMode==='practice'?'on':''}">Luyện tập</button><button data-m="test" class="${setMode==='test'?'on':''}">Thi thử</button></div>
+    <p class="muted" id="modeNote" style="font-size:18px"></p>
+    <div class="grid">${Array.from({length:10},(_,i)=>card(i+1)).join('')}</div>`;
+  const note = () => document.getElementById('modeNote').textContent = setMode==='practice'
+    ? 'Luyện tập: làm sai được thử lại, có giải thích ngay sau mỗi câu.'
+    : 'Thi thử: làm hết 20 câu rồi mới xem điểm, giống như đi thi.';
+  note();
+  document.getElementById('back').onclick = home;
+  document.querySelectorAll('#seg button').forEach(b => b.onclick = () => { setMode = b.dataset.m; document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on', x===b)); note(); });
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const s = +b.dataset.s; startQuiz(buildSet(s), {title:'Bộ '+s+' · '+LEVEL(s), mode:setMode, kind:'set', setNo:s}); });
+}
+
+function unitScreen(){
+  $app.innerHTML = `
+    <div class="topbar"><button class="btn small" id="back">← Trang chính</button></div>
+    <h2>Luyện theo Unit</h2><p class="muted">Mỗi lượt 10 câu, chế độ luyện tập.</p>
+    <div class="menu">
+      <button class="btn" data-u="U1"><span class="ico">🔭</span><span>${UNIT.U1}<span class="sub">Kính thiên văn, tên lửa, máy móc</span></span></button>
+      <button class="btn" data-u="U2"><span class="ico">🐉</span><span>${UNIT.U2}<span class="sub">Bộ phận cơ thể, tính từ miêu tả</span></span></button>
+      <button class="btn" data-u="G"><span class="ico">✏️</span><span>${UNIT.G}<span class="sub">Từ loại, thì quá khứ, and / but, dấu câu</span></span></button>
+    </div>`;
+  document.getElementById('back').onclick = home;
+  document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => startQuiz(buildUnit(b.dataset.u), {title:UNIT[b.dataset.u], mode:'practice', kind:'unit'}));
+}
+
+// ---------- Tạo đề ----------
+function readingBlock(passages){ return [].concat(...shuffle(passages).map(ps => shuffle(ALL.filter(q => q.p==='R' && q.passage===ps)))); }
+function buildSet(s){
+  const L = shuffle(ALL.filter(q => q.s===s && q.p==='L'));
+  const V = shuffle(ALL.filter(q => q.s===s && q.p==='V'));
+  return L.concat(V, readingBlock(BANK.passages.filter(p => p.s===s)));
+}
+function buildUnit(u){
+  const L = pick(ALL.filter(q => q.p==='L' && q.u===u), u==='G'?2:3);
+  const V = pick(ALL.filter(q => q.p==='V' && q.u===u), u==='G'?8:4);
+  const R = u==='G' ? [] : readingBlock(pick(BANK.passages.filter(p => p.u===u), 1));
+  return shuffle(L).concat(shuffle(V), R);
+}
+function buildRandom(){
+  const L = pick(ALL.filter(q => q.p==='L'), 6);
+  const vocab = pick(ALL.filter(q => q.p==='V' && q.u!=='G'), 3);
+  const g = t => ALL.filter(q => q.p==='V' && q.t===t);
+  const V = vocab.concat(pick(g('class'),1), pick(g('past'),2), pick(g('conj'),1), pick(g('punct'),1));
+  const R = readingBlock([pick(BANK.passages.filter(p=>p.u==='U1'),1)[0], pick(BANK.passages.filter(p=>p.u==='U2'),1)[0]]);
+  return shuffle(L).concat(shuffle(V), R);
+}
+function buildWrong(){
+  const ids = shuffle(Object.keys(st.wrong).filter(id => BY[id])).slice(0,20).map(id => BY[id]);
+  const order = {L:0,V:1,R:2};
+  return ids.sort((a,b) => order[a.p]-order[b.p] || (a.p==='R' ? a.passage.pid-b.passage.pid : 0));
+}
+
+// Xáo đáp án, tránh để đáp án đúng nằm đúng vị trí lần trước
+function arrange(q){
+  const n = q.o.length; let order;
+  for (let k=0;k<30;k++){ order = shuffle([...Array(n).keys()]); if (n<2 || order.indexOf(0)!==st.lastPos[q.id]) break; }
+  st.lastPos[q.id] = order.indexOf(0);
+  return order;
+}
+
+// ---------- Làm bài ----------
+let QZ = null, timerId = null;
+function stopTimer(){ if (timerId) { clearInterval(timerId); timerId = null; } }
+function startQuiz(items, opt){
+  if (!items.length) { home(); return; }
+  QZ = Object.assign({items: items.map(q => ({q, order: arrange(q), tries:0, chosen:null, done:false, pts:0, firstOk:false})), i:0, t0:now()}, opt);
+  save();
+  renderQ();
+}
+function confirmExit(){
+  modal('<p style="font-size:22px;margin:0">Con muốn dừng bài này và về trang chính?<br><span class="muted">Bài đang làm sẽ không được tính điểm.</span></p>',
+    [{label:'Làm tiếp', cls:'pri'}, {label:'Về trang chính', fn: () => { speechSynthesis && speechSynthesis.cancel(); home(); }}]);
+}
+function renderQ(){
+  stopTimer();
+  const it = QZ.items[QZ.i], q = it.q, total = QZ.items.length;
+  const isPic = q.t==='pic';
+  const defQ = isPic ? 'Listen and choose the picture.' : '';
+  let body = '';
+  if (q.p==='R') body += `<div class="passage">${esc(q.passage.text)}</div>`;
+  if (q.p==='L') body += `<div class="listen">
+      <button class="btn pri" id="play">🔊 Nghe</button>
+      <button class="btn soft" id="slow">🐢 Đọc chậm</button>
+      <button class="btn hold" id="parentRead">Bố mẹ đọc giúp</button></div>
+      <div id="noVoice"></div>`;
+  if (q.pic) body += `<div class="bigpic">${q.pic}</div>`;
+  body += `<div class="qtext">${fmtQ(q.q || defQ)}</div>`;
+  const opts = it.order.map(k => q.o[k]);
+  const pics = opts.every(o => EMOJI[o]);
+  body += `<div class="opts ${pics?'pics':''}">${opts.map((o,j)=>`<button class="btn opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+    <div id="fb"></div><div id="nx"></div>`;
+  $app.innerHTML = `
+    <div class="topbar"><button class="btn small" id="stop">✕ Dừng</button><span class="title">${esc(QZ.title)}${QZ.mode==='test'?' · Thi thử':''}</span><span class="timer" id="timer"></span></div>
+    <div class="row" style="justify-content:space-between"><span class="part">${PART[q.p]}</span><span style="font-size:20px;font-weight:700">Câu ${QZ.i+1}/${total}</span></div>
+    <div class="prog"><i style="width:${Math.round(QZ.i/total*100)}%"></i></div>
+    ${body}`;
+  document.getElementById('stop').onclick = confirmExit;
+  if (QZ.mode==='test' && st.showTimer) {
+    const tick = () => { const s = Math.floor((now()-QZ.t0)/1000); const el = document.getElementById('timer'); if (el) el.textContent = Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+    tick(); timerId = setInterval(tick, 1000);
+  }
+  if (q.p==='L') {
+    const play = slow => { if (!speak(q.say, slow)) document.getElementById('noVoice').innerHTML = '<div class="banner">Máy chưa có giọng đọc tiếng Anh. Bố mẹ giữ nút "Bố mẹ đọc giúp" 2 giây rồi đọc cho con nghe nhé.</div>'; };
+    document.getElementById('play').onclick = () => play(false);
+    document.getElementById('slow').onclick = () => play(true);
+    holdButton(document.getElementById('parentRead'), 2000, () => modal(`<p class="muted" style="margin:0;font-size:18px">Bố mẹ đọc chậm, rõ câu dưới đây cho con nghe 2 lần. Đọc xong thì bấm "Đã đọc xong" để ẩn đi.</p><div class="say">${esc(q.say)}</div>`, [{label:'Đã đọc xong', cls:'pri'}]));
+    if (voice && !it.done) play(false);
+  }
+  const btns = [...document.querySelectorAll('.opt')];
+  btns.forEach(b => b.onclick = () => choose(+b.dataset.j, btns));
+  if (it.done) showDone(btns);
+  else if (QZ.mode==='test' && it.chosen!==null) { btns[it.chosen].classList.add('sel'); nextBtn(); }
+}
+function correctJ(it){ return it.order.indexOf(0); }
+function choose(j, btns){
+  const it = QZ.items[QZ.i]; if (it.done) return;
+  const cj = correctJ(it);
+  if (QZ.mode==='test') {
+    it.chosen = j; btns.forEach((b,k)=>b.classList.toggle('sel', k===j));
+    it.pts = j===cj ? 1 : 0; it.firstOk = j===cj;
+    nextBtn(); return;
+  }
+  if (btns[j].disabled) return;
+  it.tries++;
+  const fb = document.getElementById('fb');
+  const ex = esc(it.q.ex);
+  if (j===cj) {
+    it.done = true; it.pts = it.tries===1 ? 1 : 0.5; it.firstOk = it.tries===1; it.chosen = j;
+    btns[j].classList.add('ok');
+    const head = it.tries===1 ? PRAISE[Math.floor(Math.random()*PRAISE.length)] : 'Đúng rồi! Lần thử thứ hai con đã làm được.';
+    fb.innerHTML = `<div class="fb ok"><b>${head}</b> ${ex}</div>`;
+    btns.forEach(b => b.disabled = true);
+    nextBtn();
+  } else if (it.tries===1) {
+    btns[j].classList.add('try'); btns[j].disabled = true;
+    fb.innerHTML = `<div class="fb try"><b>Gần đúng rồi!</b> ${esc(Kid())} đọc lại câu hỏi và thử thêm một lần nữa nhé.</div>`;
+  } else {
+    it.done = true; it.pts = 0; it.firstOk = false; it.chosen = j;
+    btns[j].classList.add('try'); btns[cj].classList.add('ok'); btns.forEach(b => b.disabled = true);
+    fb.innerHTML = `<div class="fb info"><b>Đáp án đúng là: ${esc(it.q.o[0])}</b><br>${ex}</div>`;
+    nextBtn();
+  }
+}
+function showDone(btns){
+  const it = QZ.items[QZ.i]; const cj = correctJ(it);
+  btns.forEach(b => b.disabled = true); btns[cj].classList.add('ok');
+  nextBtn();
+}
+function nextBtn(){
+  const last = QZ.i === QZ.items.length-1;
+  document.getElementById('nx').innerHTML = `<button class="btn pri next" id="next">${last ? 'Xem kết quả' : 'Câu tiếp theo →'}</button>`;
+  document.getElementById('next').onclick = () => { if (last) finish(); else { QZ.i++; renderQ(); window.scrollTo(0,0); } };
+}
+
+// ---------- Kết quả ----------
+function wordsOf(q){
+  const ans = q.o[0];
+  if (EMOJI[ans]) return [EMOJI[ans]];
+  if (q.pic && EMOJI[q.pic]) return [EMOJI[q.pic]];
+  if (q.t==='conj') return ['and / but'];
+  if (q.t==='punct') return ['dấu câu'];
+  if (q.t==='class') return ['noun / verb / adjective'];
+  if (q.t==='past') { const k = Object.keys(GLOSS).find(w => hasWord(ans, w) && /quá khứ|đã/.test(GLOSS[w])); return [k || 'thì quá khứ']; }
+  const f = FOCUS.filter(w => hasWord(ans, w));
+  if (f.length) return f.slice(0,2);
+  const f2 = FOCUS.filter(w => hasWord((q.q||'')+' '+(q.say||''), w));
+  return f2.slice(0,1);
+}
+function finish(){
+  stopTimer();
+  const items = QZ.items, total = items.length;
+  const sum = items.reduce((a,b) => a+b.pts, 0);
+  const score = Math.round(sum/total*10*2)/2;
+  const stars = starsOf(score);
+  const tally = {};
+  items.forEach(it => {
+    if (it.firstOk) { if (QZ.kind==='review') delete st.wrong[it.q.id]; return; }
+    st.wrong[it.q.id] = (st.wrong[it.q.id]||0) + 1;
+    wordsOf(it.q).forEach(w => { tally[w] = (tally[w]||0)+1; st.miss[w] = (st.miss[w]||0)+1; });
+  });
+  const review = Object.entries(tally).sort((a,b) => b[1]-a[1]).slice(0,3).map(e => e[0]);
+  const mins = Math.max(1, Math.round((now()-QZ.t0)/60000));
+  if (QZ.kind==='set') {
+    const h = st.hist[QZ.setNo] || {best:0, last:0, n:0};
+    h.best = Math.max(h.best, score); h.last = score; h.n++; st.hist[QZ.setNo] = h;
+  }
+  st.log.unshift({d: new Date().toLocaleString('vi-VN'), t: QZ.title + (QZ.mode==='test'?' (Thi thử)':''), sc: score, m: mins});
+  st.log = st.log.slice(0,30);
+  save();
+  SESSION.done++;
+  const msg = score>=9 ? 'Xuất sắc! '+Kid()+' làm rất tốt.' : score>=7 ? Kid()+' làm tốt lắm!' : score>=5 ? Kid()+' đã cố gắng nhiều. Ôn thêm chút nữa là giỏi hơn!' : Kid()+' đã làm xong cả bài, giỏi lắm! Mình cùng ôn lại, lần sau sẽ tốt hơn nhé.';
+  const words = review.length
+    ? review.map(w => `<div class="word"><b>${esc(w)}<br><span class="vi">${esc(GLOSS[w]||'')}</span></b>${voice && /^[a-z ]+$/.test(w) ? `<button class="btn small soft" data-say="${esc(w)}">🔊</button>` : ''}</div>`).join('')
+    : '<p>Lần này con không sai từ nào. Tuyệt vời!</p>';
+  $app.innerHTML = `
+    <h2 style="text-align:center">${esc(QZ.title)}</h2>
+    <div class="score">${fmt(score)}<small> / 10</small></div>
+    <div class="bigstars">${[1,2,3].map(i=>i<=stars?'★':'<span class="off">★</span>').join('')}</div>
+    <p style="text-align:center;font-size:24px;font-weight:600">${esc(msg)}</p>
+    <div class="box"><h3>Từ cần ôn</h3><div class="words">${words}</div></div>
+    <div class="menu">
+      <button class="btn soft" id="rv">Xem lại bài làm</button>
+      ${QZ.kind==='set' ? '<button class="btn" id="again">Làm lại bộ này</button>' : ''}
+      <button class="btn pri" id="home">Về trang chính</button>
+    </div><div id="rvList"></div>`;
+  document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, false));
+  document.getElementById('home').onclick = home;
+  const again = document.getElementById('again');
+  if (again) again.onclick = () => startQuiz(buildSet(QZ.setNo), {title:QZ.title, mode:QZ.mode, kind:'set', setNo:QZ.setNo});
+  document.getElementById('rv').onclick = () => { reviewList(); };
+  const longTime = now()-SESSION.start >= 25*60000 && !SESSION.warned25;
+  if (SESSION.done % 2 === 0 || longTime) {
+    if (longTime) SESSION.warned25 = true;
+    setTimeout(() => modal(`<p style="font-size:24px;font-weight:700;margin:0">${esc(Kid())} đã học chăm lắm!</p><p>Mình nghỉ 5 phút nhé: uống nước, đứng dậy vươn vai, nhìn ra xa cho mắt nghỉ. Nghỉ xong mình học tiếp.</p>`, [{label:'Con nghỉ một chút', cls:'pri'}]), 600);
+  }
+}
+function reviewList(){
+  const box = document.getElementById('rvList');
+  box.innerHTML = '<h2 style="margin-top:20px">Xem lại bài làm</h2>' + QZ.items.map((it,i) => {
+    const q = it.q; const mine = it.chosen===null ? '(chưa chọn)' : q.o[it.order[it.chosen]];
+    const ok = it.firstOk;
+    const qt = q.q || (q.t==='pic' ? 'Listen and choose the picture.' : '');
+    return `<div class="rv"><span class="tag">Câu ${i+1}</span><span class="tag">${PART[q.p]}</span>
+      ${q.p==='R' ? `<div class="muted" style="font-size:16px;margin:6px 0">${esc(q.passage.text)}</div>` : ''}
+      ${q.pic ? `<div style="font-size:40px">${q.pic}</div>` : ''}
+      <div class="q">${fmtQ(qt)}</div>
+      <div>Con chọn: <b>${esc(mine)}</b> ${ok ? '· đúng ngay lần đầu' : ''}</div>
+      ${ok ? '' : `<div>Đáp án đúng: <b>${esc(q.o[0])}</b></div>`}
+      <div class="muted">${esc(q.ex)}</div></div>`;
+  }).join('');
+  box.scrollIntoView({behavior:'smooth'});
+}
+
+// ---------- Góc phụ huynh ----------
+function parent(){
+  const rows = Array.from({length:10},(_,i)=>{ const s=i+1, h=st.hist[s]; return `<tr><td>Bộ ${s}</td><td>${LEVEL(s)}</td><td>${h?h.n:0}</td><td>${h?fmt(h.best):'-'}</td><td>${h?fmt(h.last):'-'}</td></tr>`; }).join('');
+  const log = st.log.length ? st.log.slice(0,15).map(l => `<tr><td>${esc(l.d)}</td><td>${esc(l.t)}</td><td>${fmt(l.sc)}</td><td>${l.m} phút</td></tr>`).join('') : '<tr><td colspan="4">Chưa có lượt làm bài nào.</td></tr>';
+  const miss = Object.entries(st.miss).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const nWrong = Object.keys(st.wrong).filter(id => BY[id]).length;
+  $app.innerHTML = `
+    <div class="topbar"><button class="btn small" id="back">← Trang chính</button></div>
+    <h2>Góc phụ huynh</h2>
+    <div class="box"><h3>Tên của bé</h3><div class="row"><input type="text" id="nm" maxlength="20" placeholder="Ví dụ: Bin" value="${esc(st.name)}"><button class="btn small pri" id="saveNm">Lưu</button></div>
+      <p class="muted" style="font-size:16px;margin:6px 0 0">Để trống thì app gọi bé là "con".</p></div>
+    <div class="box"><h3>Giọng đọc tiếng Anh</h3>
+      <p style="margin:0">${voice ? 'Đã có giọng: <b>'+esc(voice.name)+'</b> ('+esc(voice.lang)+'). Tốc độ đọc 0,85, nút Đọc chậm 0,6.' : '<b>Máy chưa có giọng tiếng Anh.</b> Phần Nghe sẽ cần bố mẹ đọc giúp cho đến khi cài xong.'}</p>
+      <div class="row" style="margin-top:10px"><button class="btn small soft" id="testV">🔊 Nghe thử</button></div></div>
+    ${GUIDE}
+    <div class="box"><h3>Đồng hồ khi thi thử</h3><p style="margin:0 0 10px;font-size:18px">Mặc định tắt để bé không bị áp lực. Bật lên chỉ để hiện thời gian đã làm, không giới hạn giờ.</p>
+      <div class="seg" id="tm"><button data-v="0" class="${st.showTimer?'':'on'}">Tắt</button><button data-v="1" class="${st.showTimer?'on':''}">Bật</button></div></div>
+    <div class="box"><h3>Kết quả từng bộ</h3><table><tr><th>Bộ</th><th>Mức</th><th>Số lần</th><th>Cao nhất</th><th>Gần nhất</th></tr>${rows}</table></div>
+    <div class="box"><h3>Lịch sử gần đây</h3><table><tr><th>Thời gian</th><th>Bài</th><th>Điểm</th><th>Làm trong</th></tr>${log}</table></div>
+    <div class="box"><h3>Từ và kiến thức bé hay sai</h3>${miss.length ? '<table><tr><th>Nội dung</th><th>Nghĩa</th><th>Số lần sai</th></tr>'+miss.map(([w,n])=>`<tr><td><b>${esc(w)}</b></td><td>${esc(GLOSS[w]||'')}</td><td>${n}</td></tr>`).join('')+'</table>' : '<p style="margin:0">Chưa có dữ liệu.</p>'}
+      <p style="font-size:18px;margin:10px 0 0">Số câu đang chờ ôn: <b>${nWrong}</b></p></div>
+    <div class="box"><h3>Nội dung app</h3><p style="margin:0;font-size:18px">10 bộ đề, 200 câu, 20 đoạn đọc. Mỗi bộ: Nghe 6 câu, Từ vựng và ngữ pháp 8 câu, Đọc hiểu 6 câu. Bộ 1-3 cơ bản, bộ 4-7 trung bình, bộ 8-10 sát đề thi.</p></div>
+    <div class="box"><h3>Xóa tiến độ</h3><button class="btn small" id="reset">Xóa toàn bộ điểm và câu sai</button></div>`;
+  document.getElementById('back').onclick = home;
+  document.getElementById('saveNm').onclick = () => { st.name = document.getElementById('nm').value.trim(); save(); modal('<p style="font-size:22px;margin:0">Đã lưu tên.</p>', [{label:'Đóng', cls:'pri'}]); };
+  document.getElementById('testV').onclick = () => { if (!speak('Hello! I can see a rocket in space.', false)) modal('<p style="font-size:20px;margin:0">Máy chưa có giọng tiếng Anh. Bố mẹ làm theo hướng dẫn bên dưới rồi mở lại file.</p>', [{label:'Đóng', cls:'pri'}]); };
+  document.querySelectorAll('#tm button').forEach(b => b.onclick = () => { st.showTimer = b.dataset.v==='1'; save(); document.querySelectorAll('#tm button').forEach(x=>x.classList.toggle('on', x===b)); });
+  document.getElementById('reset').onclick = () => modal('<p style="font-size:22px;margin:0">Xóa toàn bộ điểm, lịch sử và danh sách câu sai? Không khôi phục lại được.</p>',
+    [{label:'Giữ lại', cls:'pri'}, {label:'Xóa', fn: () => { const n = st.name, t = st.showTimer; st = defaults(); st.name = n; st.showTimer = t; save(); parent(); }}]);
+}
+
+initVoice();
+home();
+})();
+</script>
+</body>
+</html>
